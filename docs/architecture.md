@@ -45,6 +45,10 @@ as "interpretation unclear".
 downloaded on start and every `LISTS_REFRESH_HOURS` into `DATA_DIR/lists/`; a failed download falls back to the cache.
 The statistics are sampled every `STATS_INTERVAL` seconds and kept for 30 days.
 
+`FritzBox` logs in once and reuses the SID until the box rejects it, then logs in again and retries the request once.
+The box can drop a session at any time, for example on a reboot, and its REST API then answers `400` with error code
+3001 ("permission denied") rather than `401` or `403`; `isSessionRejected()` treats all three as a stale SID.
+
 Every write to the box goes through `writeOrPlan()`. A request is a dry run unless its body says `"dryRun": false`: the
 dry run returns the planned requests, which the UI shows for confirmation. The real write sends them one after the
 other, reads the filter again and reports whether the change arrived (`applied`, and a `warning` naming what differs if

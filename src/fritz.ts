@@ -48,6 +48,30 @@ function isDnsFilter(value: unknown): value is DnsFilter {
 }
 
 const INVALID_SID = '0000000000000000';
+const PERMISSION_DENIED = 3001;
+
+/**
+ * Whether the box refused a request because the SID is no longer valid. The REST API answers an expired or
+ * invalidated SID with `400` and error code 3001, not with 401 or 403.
+ */
+export function isSessionRejected(status: number, body: string): boolean {
+  if (status === 401 || status === 403) {
+    return true;
+  }
+  if (status !== 400) {
+    return false;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    return false;
+  }
+  if (typeof parsed !== 'object' || parsed === null || !('errors' in parsed) || !Array.isArray(parsed.errors)) {
+    return false;
+  }
+  return parsed.errors.some((error: unknown) => typeof error === 'object' && error !== null && 'code' in error && error.code === PERMISSION_DENIED);
+}
 
 function tag(xml: string, name: string): string | undefined {
   return new RegExp(`<${name}>([^<]*)</${name}>`).exec(xml)?.[1];
@@ -144,14 +168,15 @@ export class FritzBox {
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       });
-      if (res.status === 401 || res.status === 403) {
+      if (res.ok) {
+        return res;
+      }
+      const text = await res.text();
+      if (isSessionRejected(res.status, text)) {
         this.#sid = null;
         continue;
       }
-      if (!res.ok) {
-        throw new Error(`${method} ${url}: HTTP ${res.status} ${await res.text()}`);
-      }
-      return res;
+      throw new Error(`${method} ${url}: HTTP ${res.status} ${text}`);
     }
     throw new Error(`${method} ${url}: access denied, even after logging in again.`);
   }

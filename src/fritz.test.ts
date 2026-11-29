@@ -1,6 +1,17 @@
 import { expect, test } from 'bun:test';
-import { editsMismatches, planEdits, solveChallenge, upsertEdits, type DnsFilter, type FilterEdits } from './fritz.ts';
+import { editsMismatches, isSessionRejected, planEdits, solveChallenge, upsertEdits, type DnsFilter, type FilterEdits } from './fritz.ts';
 import { toIntervals } from './store.ts';
+
+test('isSessionRejected recognizes the box rejecting a stale SID with 400 and code 3001', () => {
+  const stale = '{"errors":[{"message":"permission denied: \\/api\\/v0\\/beta\\/dnsfilter","code":3001}]}';
+  expect(isSessionRejected(400, stale)).toBe(true);
+  expect(isSessionRejected(401, '')).toBe(true);
+  expect(isSessionRejected(403, 'Forbidden')).toBe(true);
+  expect(isSessionRejected(400, '{"errors":[{"message":"invalid value","code":2003}]}')).toBe(false);
+  expect(isSessionRejected(400, 'not json')).toBe(false);
+  expect(isSessionRejected(400, '{"errors":"3001"}')).toBe(false);
+  expect(isSessionRejected(500, stale)).toBe(false);
+});
 
 test('solveChallenge (example from the AVM documentation)', async () => {
   const challenge = '2$10000$5A1711$2000$5A1722';
