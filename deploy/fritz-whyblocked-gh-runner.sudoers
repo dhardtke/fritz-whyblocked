@@ -1,1 +1,0 @@
-fritz-whyblocked-gh-runner ALL=(whyblocked) NOPASSWD: /usr/local/bin/fritz-whyblocked-deploy

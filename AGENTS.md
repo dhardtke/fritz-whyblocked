@@ -45,7 +45,7 @@ Details live in `docs/`. Read the ones a task touches before starting it:
   Read before changing anything under `src/` or `public/`.
 - `docs/checklists.md` — what adding an endpoint, a write to the box, a configuration variable or a rule format
   touches. Read before adding one of those, and its "Before committing" list before every commit.
-- `docs/deployment.md` — the CI workflow, the self-hosted runner and its privileges, server setup. Read before changing
+- `docs/deployment.md` — the build, the container image and the CI workflow. Read before changing
   `.github/`, `deploy/`, the build, or anything about how fritz-whyblocked runs in production.
 
 That list is the only index in the repository: a document added to `docs/` is added here in the same commit.

@@ -92,7 +92,7 @@ bun run fmt            # bun fmt; fmt:check only checks
 bun run build          # dist/fritz-whyblocked.js, one file with the UI embedded
 ```
 
-CI (`.github/workflows/ci.yml`) runs all of these on every pull request and push, and deploys pushes to `main`; see [docs/deployment.md](docs/deployment.md).
+CI (`.github/workflows/ci.yml`) runs all of these on every pull request and push, and publishes a container image on pushes to `main`; see [docs/deployment.md](docs/deployment.md).
 
 How the code is organized, the conventions it follows (pinned dependencies, Renovate) and what a change touches are in [docs/architecture.md](docs/architecture.md), [docs/coding-guidelines.md](docs/coding-guidelines.md) and [docs/checklists.md](docs/checklists.md); [AGENTS.md](AGENTS.md) indexes them.
 
@@ -114,7 +114,7 @@ How the code is organized, the conventions it follows (pinned dependencies, Reno
 
 ## Deployment
 
-Pushes to `main` deploy through a self-hosted GitHub Actions runner to a Fedora server, where the app runs as a systemd user service. [docs/deployment.md](docs/deployment.md) covers the pipeline, the server setup and operating it.
+Pushes to `main` publish `ghcr.io/dhardtke/fritz-whyblocked:latest`; deploy by pulling the latest image. [docs/deployment.md](docs/deployment.md) covers the build, the image and CI.
 
 ## Open points
 
