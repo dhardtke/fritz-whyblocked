@@ -19,12 +19,12 @@
     "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.0.2"
   },
   "engines": {
-    "bun": "1.4.5"
+    "bun": "1.5.0"
   }
 }
