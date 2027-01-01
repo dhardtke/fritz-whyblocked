@@ -10,8 +10,8 @@
     "build": "bun run src/scripts/build.ts",
     "fmt": "bun fmt --no-script",
     "fmt:check": "bun fmt --no-script --check",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "bun lint --no-script",
+    "lint:fix": "bun lint --no-script --fix",
     "screenshots": "bun run src/scripts/screenshots.ts",
     "start": "bun run src/server.ts",
     "start:dev": "bun --watch run src/server.ts",
@@ -20,8 +20,6 @@
   },
   "devDependencies": {
     "@types/bun": "1.5.0",
-    "oxlint": "1.100.0",
-    "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.0.2"
   },
   "engines": {

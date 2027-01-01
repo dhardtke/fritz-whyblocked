@@ -87,7 +87,7 @@ Without `UI_PASSWORD` the UI only listens on `127.0.0.1`. With it set, the UI is
 ```sh
 bun test --parallel    # tests sit beside the module they exercise (src/*.test.ts)
 bun run typecheck
-bun run lint           # oxlint, type-aware (.oxlintrc.json)
+bun run lint           # bun lint, type-aware (.oxlintrc.json)
 bun run fmt            # bun fmt; fmt:check only checks
 bun run build          # dist/fritz-whyblocked.js, one file with the UI embedded
 ```

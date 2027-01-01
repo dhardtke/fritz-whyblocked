@@ -9,10 +9,10 @@ unless a dependency saves far more than it costs, since the build has to bundle 
 Upgrades arrive as pull requests from Renovate (`renovate.json`), which keeps the exact pins exact, moves the action
 SHAs in `.github/workflows/` along with their version comments, and bumps the Bun that CI runs through `.bun-version`.
 It waits until an npm release is three days old and refreshes the lockfile's transitive dependencies weekly. `bun` and
-`@types/bun` arrive in one pull request, as do `oxlint` and `oxlint-tsgolint`, since each pair has to move together.
-The oxlint pair and the lockfile maintenance automerge once their `check` job is green; everything else is merged by
-hand, because merging to `main` deploys. The `bun` pull request also moves the exact `engines.bun`, and the server
-follows on deploy (see "How a deploy works" in `docs/deployment.md`).
+`@types/bun` arrive in one pull request, since they have to move together; the linter, formatter and typechecker are
+part of Bun and move with it. The lockfile maintenance automerges once its `check` job is green; everything else is
+merged by hand, because merging to `main` deploys. The `bun` pull request also moves the exact `engines.bun`, and the
+server follows on deploy (see "How a deploy works" in `docs/deployment.md`).
 
 TypeScript and JavaScript use single quotes; `bun run fmt` enforces it, including the script in `public/index.html`.
 

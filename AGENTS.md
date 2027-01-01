@@ -13,7 +13,7 @@ bun test --parallel      # the test suite; none of it talks to a real box or the
 bun test --parallel src/rules.test.ts # one file
 bun test --parallel -t "parseLine"    # one test / describe block by name
 bun run fmt              # format; fmt:check only checks
-bun run lint             # oxlint, type-aware
+bun run lint             # bun lint, type-aware
 bun run typecheck        # bun check
 ```
 
